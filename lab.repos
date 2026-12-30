@@ -1,0 +1,31 @@
+# The other lab packages, placed where they look for each other. From the lab folder:
+#   vcs import --recursive < robot-lab/robot-lab/lab.repos
+repositories:
+  lbr-motion/lbr-motion:
+    type: git
+    url: https://github.com/rotematari/lbr-motion.git
+    version: main
+  hand-eye-calib/hand-eye-calib:
+    type: git
+    url: https://github.com/rotematari/hand-eye-calib.git
+    version: main
+  zed2i-stack/zed2i-stack:
+    type: git
+    url: https://github.com/rotematari/zed2i-stack.git
+    version: main
+  stereo-depth/stereo-depth:
+    type: git
+    url: https://github.com/rotematari/stereo-depth.git
+    version: main
+  robot-hardware/robot-hardware:
+    type: git
+    url: https://github.com/rotematari/robot-hardware.git
+    version: main
+  lbr-med-stack:
+    type: git
+    url: https://github.com/rotematari/lbr_med_stack.git
+    version: main
+  robotiq-gripper-ros2:
+    type: git
+    url: https://github.com/rotematari/robotiq_gripper_ros2.git
+    version: main

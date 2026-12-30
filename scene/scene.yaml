@@ -1,0 +1,71 @@
+# Every position and size of the real Med 7 lab. Metres in lbr_link_0; angles in degrees.
+# Each entry says how sure we are (status: measured, given, confirmed, estimated or assumed).
+frame: lbr_link_0
+
+table:  # solid from the floor to the tabletop
+  status: measured
+  date: 2026-10-21
+  how: Size, base offsets and height measured in the lab; axis directions checked on the real table in RViz.
+  size_m: [1.10, 1.50, 0.745]
+  centre_xy_m: [-0.39, 0.54]
+
+base:
+  status: assumed
+  date: 2026-10-21
+  how: The robot is taken to stand directly on the tabletop; the mounting height is not recorded.
+  above_tabletop_m: 0.0
+
+motive:  # the Motive frame: its origin and its turn about Z
+  status: given
+  date: 2026-12-22
+  how: >-
+    The origin is exactly on the table corner, with X and Y along the table's sides (given 24 December):
+    +X_mocap = -X_robot, +Y_mocap = -Y_robot, +Z_mocap = +Z_robot (given 14 December).
+    The distances are whole centimetres.
+  position_m: [0.16, -0.21, 0.0]
+  yaw_deg: 180
+
+walls:  # the face of each wall towards the robot
+  status: estimated
+  date: 2026-11-15
+  how: Read from two lines drawn on RViz's top view and confirmed there; the 3D view of this file was confirmed on 2026-12-24. Not tape-measured.
+  faces_m: {wall_neg_y: [y, -0.45], wall_neg_x: [x, -1.15]}
+
+zed2i:  # pose of the left rectified optical frame
+  status: estimated
+  date: 2026-11-08
+  how: Copy of the accepted hand-eye calibration run 2026-11-08_152148, at HD2K. Out of date since the camera tilted, seen on 2026-12-22; calibrate again before using it.
+  serial: 36986215
+  T_base_cam:
+    - [-0.9995536692830282, -0.00832557949249407, -0.02869053762043141, -0.5452025178134701]
+    - [0.027699731179210544, 0.10140101327698375, -0.9944599335312615, 1.49871753759185]
+    - [0.011188704814888048, -0.9948107956956015, -0.10112513857617283, 0.5495563776594583]
+    - [0.0, 0.0, 0.0, 1.0]
+  intrinsics:
+    fx: 1910.9921875
+    fy: 1910.9921875
+    cx: 1175.59326171875
+    cy: 603.1600341796875
+    width: 2208
+    height: 1242
+
+arm:
+  status: confirmed
+  date: 2026-11-15
+  how: The KUKA LBR Med 7 model that lbr-motion's motion checks use.
+  urdf: ../../../lbr-motion/lbr-motion/src/lbr_motion/assets/med7.urdf
+
+tool:  # in order from the flange
+  status: confirmed
+  date: 2026-11-15
+  how: >-
+    The parts are confirmed and the opening is measured. The SensONE and coupling sizes come from datasheets, the
+    finger origin from the gripper model. The gripper's turn about the flange and the fingertip's position along
+    the finger are not measured.
+  sensone: {length_m: 0.035, radius_m: 0.035}
+  coupling: {length_m: 0.019, radius_m: 0.0315}
+  gripper:
+    model: models/robotiq_2f85_xela
+    finger_origin_m: 0.1102  # past the coupling's far face
+    max_opening_m: 0.068  # between the sleeve faces
+    yaw_deg: 0

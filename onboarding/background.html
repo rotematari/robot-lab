@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot lab: what each part is</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2428;--dim:#5d666e;--line:#d8d5cc;--panel:#ffffff;--accent:#b4540a;--blue:#1f5f99;--good:#2b7a45}
+@media (prefers-color-scheme:dark){:root{--bg:#15181b;--fg:#e8e6e1;--dim:#a2a9b0;--line:#363c42;--panel:#1d2125;--accent:#f0954a;--blue:#7db8ec;--good:#74c98f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.4rem;margin:56px 0 10px;scroll-margin-top:16px}
+h3{font-size:1.05rem;margin:26px 0 4px;scroll-margin-top:16px}
+p{margin:10px 0}
+a{color:var(--blue)}
+.lead{color:var(--dim);margin-bottom:20px}
+nav a{display:inline-block;margin:0 16px 6px 0}
+.wrap{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+code{font:.9em ui-monospace,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+figure{margin:18px 0}
+figcaption{color:var(--dim);font-size:.92rem}
+svg{display:block;width:100%;min-width:640px;height:auto}
+svg text{font:15px system-ui,"Segoe UI",sans-serif;fill:var(--fg)}
+svg .s{font-size:12.5px;fill:var(--dim)}
+.box{fill:var(--panel);stroke:var(--fg);stroke-width:1.4}
+.grp{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:6 5}
+.ln{stroke:var(--dim);stroke-width:1.8;fill:none;marker-end:url(#a)}
+.cmd{stroke:var(--accent)}
+.keep{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:16px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>What each part of the lab is</h1>
+<p class="lead">Keep this page open beside the videos. The videos show what to do; this page explains what the parts are and why we have them.</p>
+<nav>
+<a href="#map">The map</a><a href="#ros">ROS</a><a href="#moveit">MoveIt</a><a href="#parts">The parts</a><a href="#touch">Two kinds of touch</a><a href="#words">Words</a><a href="#sources">Sources</a>
+</nav>
+
+<h2 id="map">The map</h2>
+<p>A motion starts on your computer and passes through two more before the arm moves. The sensors report back to your computer directly. This is why there are several things to start, and why their order matters.</p>
+<figure><div class="wrap">
+<svg viewBox="0 0 860 330" role="img" aria-label="Map of the lab: your computer sends motions to the robot PC, then the KUKA cabinet, then the arm. Motive and the USB devices report to your computer.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--dim)"/></marker></defs>
+<rect class="grp" x="8" y="22" width="190" height="300" rx="10"/><text class="s" x="20" y="16">Sensors and gripper</text>
+<g><rect class="box" x="24" y="38" width="158" height="46" rx="6"/><text x="36" y="58">Motive PC</text><text class="s" x="36" y="75">marker positions</text></g>
+<g><rect class="box" x="24" y="96" width="158" height="46" rx="6"/><text x="36" y="116">ZED camera</text><text class="s" x="36" y="133">USB</text></g>
+<g><rect class="box" x="24" y="154" width="158" height="46" rx="6"/><text x="36" y="174">Fingertips</text><text class="s" x="36" y="191">USB</text></g>
+<g><rect class="box" x="24" y="212" width="158" height="46" rx="6"/><text x="36" y="232">Wrist sensor</text><text class="s" x="36" y="249">USB network adapter</text></g>
+<g><rect class="box" x="24" y="270" width="158" height="46" rx="6"/><text x="36" y="290">Gripper</text><text class="s" x="36" y="307">USB, both ways</text></g>
+<g><rect class="box" x="262" y="120" width="150" height="112" rx="6"/><text x="276" y="146">Your computer</text><text class="s" x="276" y="168">MoveIt, RViz</text><text class="s" x="276" y="187">device drivers</text><text class="s" x="276" y="206">recorder</text></g>
+<rect class="grp" x="454" y="82" width="398" height="190" rx="10"/><text class="s" x="466" y="76">Robot side</text>
+<g><rect class="box" x="470" y="136" width="112" height="80" rx="6"/><text x="482" y="162">Robot PC</text><text class="s" x="482" y="184">the driver</text></g>
+<g><rect class="box" x="622" y="136" width="104" height="80" rx="6"/><text x="634" y="162">Cabinet</text><text class="s" x="634" y="184">LBRServer</text></g>
+<g><rect class="box" x="764" y="136" width="76" height="80" rx="6"/><text x="776" y="162">Arm</text><text class="s" x="776" y="184">Med 7</text></g>
+<path class="ln" d="M182 61H222V140H260"/><path class="ln" d="M182 119H222V156H260"/><path class="ln" d="M182 177H260"/><path class="ln" d="M182 235H222V196H260"/><path class="ln" d="M182 293H222V214H260" marker-start="url(#a)"/>
+<path class="ln cmd" d="M412 166H468"/><path class="ln" d="M470 194H414"/>
+<path class="ln cmd" d="M582 166H620"/><path class="ln" d="M622 194H584"/>
+<path class="ln cmd" d="M726 176H762"/>
+<text class="s" x="586" y="246">1000 times a second</text>
+</svg></div>
+<figcaption>The upper arrows carry commands towards the arm. The lab's own workstation has the same role as your computer; only one of the two commands the arm at a time.</figcaption></figure>
+
+<h2 id="ros">What ROS is</h2>
+<p>ROS 2 is not an operating system. It is the way separate programs find each other and exchange messages. Each device has its own small program, and a program that needs marker positions does not have to know anything about Motive. It only asks for the stream with the right name.</p>
+<div class="wrap"><table>
+<tr><th>Word</th><th>Meaning</th><th>In our lab</th></tr>
+<tr><td>Node</td><td>a program that takes part, with one job</td><td>the gripper's driver</td></tr>
+<tr><td>Topic</td><td>a named stream of messages that anyone may read</td><td><code>/markers</code>, about 250 messages a second</td></tr>
+<tr><td>Service</td><td>a question with one quick answer</td><td>"start the recording"</td></tr>
+<tr><td>Action</td><td>a long job that reports progress and can be cancelled</td><td>"follow this motion"</td></tr>
+<tr><td>Domain</td><td>a numbered channel; programs on different numbers do not find each other</td><td>85 is the live robot, 86 is practice</td></tr>
+<tr><td>Discovery range</td><td>how far a program looks for others</td><td><code>LOCALHOST</code> is this computer only, <code>SUBNET</code> is the local network</td></tr>
+</table></div>
+<p>An example. You ask for a turn of the last joint. MoveIt sends the finished motion as an <em>action</em> to the controller on the robot PC. While the arm moves, the driver publishes the joint positions on a <em>topic</em>, and RViz reads that topic to draw the arm.</p>
+<p>The domain is chosen by one setting in the terminal, <code>ROS_DOMAIN_ID</code>. Two computers find each other only when both have the same domain and both look beyond themselves.</p>
+<p class="keep">A domain is a channel, not a lock. Anyone on domain 85 can command the arm, so only one computer uses it at a time.</p>
+
+<h2 id="moveit">What MoveIt is</h2>
+<p>MoveIt turns "go there" into a motion that avoids the things it knows about.</p>
+<p><strong>It takes</strong> a model of the arm, the present joint angles, the goal, and the <em>planning scene</em>, which is its picture of the world. <strong>It returns</strong> a trajectory: every joint's angle at every moment, within speed limits. Planning moves nothing. The arm moves only when that trajectory is sent to the controller.</p>
+<p class="keep">What MoveIt does not know, it can hit. It knows our table, two walls and a cylinder around the gripper. It does not know the cable, the camera stand or you.</p>
+<p>We do not use MoveIt alone. Our program <code>lbr-motion</code> asks MoveIt for a plan, checks it a second time by its own means, shows it to you, and waits for your <code>yes</code>. The Execute button in RViz skips that second check, so we never press it on the real arm.</p>
+
+<h2 id="parts">The parts</h2>
+<h3 id="rviz">RViz</h3>
+<p>A window that draws what ROS believes: the arm, the table, a planned motion, a marker. It is not a camera and not a simulator. If RViz and your eyes disagree, trust your eyes. Several "measured" joint positions in ROS are in fact our own commands, so RViz can show an arm that arrived when the real one is still behind.</p>
+<h3 id="mock">The mock arm</h3>
+<p>A pretend driver. It accepts each command and reports it as done. There is no gravity, no contact and no delay. The planning and the checks are the same as on the real arm, which makes it the right place to learn them.</p>
+<h3 id="robotpc">The robot PC and the driver</h3>
+<p>The robot PC is always on, has a real-time kernel so that it answers on time, and runs the driver. The driver is the program that exchanges joint commands with the cabinet every millisecond. If answers come late, the connection drops and the arm stops. Do not run other work on this computer.</p>
+<h3 id="cabinet">The cabinet, FRI and LBRServer</h3>
+<p>The cabinet is KUKA's own controller, and only it drives the motors. FRI is KUKA's network link into it. LBRServer is the program on the cabinet that opens this link. You start it on the pendant after the driver is already waiting.</p>
+<h3 id="pendant">The pendant</h3>
+<p>KUKA's handheld panel, with the red emergency stop and the mode key. We use the mode AUT, in which a motion runs without anyone holding a switch. This is why a hand stays on the red stop.</p>
+<h3 id="gripper">The gripper</h3>
+<p>A Robotiq 2F-85 with two parallel fingers. Its "force" setting limits the motor's current, so the newtons are approximate. After power-up it must be activated once, and that moves the fingers through their full stroke.</p>
+<h3 id="motive">Motive</h3>
+<p>Cameras around the room find small reflective balls and compute where each one is, 250 times a second. Two things must be right: the <em>calibration</em>, which says where those cameras are, and the <em>ground plane</em>, which says where zero is. Ours is the corner of the table, with Z up. One marker gives one point, without direction, and a hidden marker is lost until it is seen again.</p>
+<h3 id="zed">The ZED 2i</h3>
+<p>Two cameras side by side. A near object shifts more between the two pictures than a far one, and that shift gives the distance. One program at a time can open it.</p>
+<h3 id="sensone">The SensONE wrist sensor</h3>
+<p>It sits between the arm and the gripper and measures the total push and twist in three directions each, about 1000 times a second. The total includes the gripper's own weight, so we subtract a reading taken at rest.</p>
+<h3 id="xela">The XELA fingertips</h3>
+<p>Two soft pads on the gripper's fingers, with 24 sensing points each. Every point feels force in three directions. The next section explains how.</p>
+
+<h2 id="touch">Two kinds of touch: camera and magnet</h2>
+<p>The lab has worked with both kinds, and their data look nothing alike. The picture shows what lies under the skin of each.</p>
+<figure><div class="wrap">
+<svg viewBox="0 0 860 270" role="img" aria-label="Left: a camera looks from behind at a soft gel dented by a cable. Right: magnets in a soft skin move above magnetic field sensors.">
+<text x="30" y="22">Camera-based (GelSight, DIGIT)</text><text x="460" y="22">Magnetic (our XELA fingertips)</text>
+<circle cx="205" cy="66" r="24" fill="none" stroke="var(--accent)" stroke-width="3"/><text class="s" x="240" y="56">cable</text>
+<path d="M40 82H172Q182 92 205 92Q228 92 238 82H370V140H40Z" fill="var(--blue)" fill-opacity=".18" stroke="var(--fg)" stroke-width="1.4"/><path d="M40 82H172Q182 92 205 92Q228 92 238 82H370" fill="none" stroke="var(--fg)" stroke-width="4"/>
+<text class="s" x="50" y="126">clear soft gel, reflective skin on top</text>
+<circle cx="56" cy="160" r="7" fill="var(--good)"/><circle cx="354" cy="160" r="7" fill="var(--accent)"/><text class="s" x="70" y="165">light</text><text class="s" x="316" y="165">light</text>
+<path d="M190 206L120 146M220 206L290 146" stroke="var(--dim)" stroke-dasharray="4 4"/><rect class="box" x="172" y="204" width="66" height="36" rx="5"/><text class="s" x="184" y="227">camera</text>
+<circle cx="645" cy="66" r="24" fill="none" stroke="var(--accent)" stroke-width="3"/><text class="s" x="680" y="56">cable</text>
+<path d="M460 82H612Q622 92 645 92Q668 92 678 82H830V150H460Z" fill="var(--blue)" fill-opacity=".18" stroke="var(--fg)" stroke-width="1.4"/>
+<g fill="var(--accent)"><rect x="494" y="108" width="22" height="12"/><rect x="564" y="108" width="22" height="12"/><rect x="634" y="122" width="22" height="12"/><rect x="704" y="108" width="22" height="12"/><rect x="774" y="108" width="22" height="12"/></g>
+<text class="s" x="462" y="170">small magnets in soft skin; the pressed one has moved</text>
+<rect class="box" x="460" y="196" width="370" height="16"/><g fill="var(--good)"><rect x="496" y="188" width="18" height="8"/><rect x="566" y="188" width="18" height="8"/><rect x="636" y="188" width="18" height="8"/><rect x="706" y="188" width="18" height="8"/><rect x="776" y="188" width="18" height="8"/></g>
+<text class="s" x="462" y="232">magnetic field sensors on a circuit board</text>
+</svg></div>
+<figcaption>Drawings of the principle, not to scale. The exact inside of our XELA pads is not drawn from their maker's plans.</figcaption></figure>
+<p><strong>Camera-based.</strong> The object presses the skin. Coloured lights shade the dent, and from the shading a program computes its shape. Dots on the gel can be tracked to see the skin being dragged sideways.</p>
+<p><strong>Magnetic.</strong> A push moves the magnet, the magnetic field changes, and each point reports a force in three directions.</p>
+<div class="wrap"><table>
+<tr><th></th><th>Camera-based</th><th>Magnetic</th></tr>
+<tr><td>Raw data</td><td>a picture; DIGIT gives 640 × 480 points, 60 times a second</td><td>three numbers at each of 24 points</td></tr>
+<tr><td>Finest detail</td><td>30 to 100 µm for a finger-sized GelSight</td><td>points are 7.25 mm apart</td></tr>
+<tr><td>Measures directly</td><td>the shape of the dent</td><td>the change of the field, calibrated to force</td></tr>
+<tr><td>Force</td><td>worked out from the dent or the dots, usually with a learned model</td><td>per point: up to 0.87 N sideways and 7.35 N pressing, by the data sheet</td></tr>
+<tr><td>Good for</td><td>shape, texture, the place and angle of an object</td><td>light pushes and sideways pull, with little data to process</td></tr>
+<tr><td>Weak at</td><td>wear of the gel, space behind the gel, much data</td><td>fine shape, nearby magnets, drift with temperature</td></tr>
+</table></div>
+<p>An example. A cable 5 mm thick lies across the finger. In the camera's picture it is a clear stripe, so its angle can be read. On our magnetic pads the points are further apart than the cable is wide. We see which points are pushed, and which way, but not a stripe.</p>
+<p class="keep">On our own pads the newtons have not been checked: when they hold a cable still, both feel the same squeeze but show different numbers. Use the change from a rest reading in the same recording, not the number itself.</p>
+
+<h2 id="words">Words</h2>
+<div class="wrap"><table>
+<tr><td>AUT</td><td>the pendant's mode in which motions run without a held switch</td></tr>
+<tr><td>Calibration</td><td>finding where a camera is, or turning a raw signal into a unit</td></tr>
+<tr><td>Controller</td><td>the program on the robot PC that follows a trajectory step by step</td></tr>
+<tr><td>Frame</td><td>an origin and three axes; a position means nothing without one</td></tr>
+<tr><td>Joint angles</td><td>seven numbers, A1 to A7, that fix the arm's pose</td></tr>
+<tr><td>Multicast</td><td>sending once for everyone on the network; Motive must use it</td></tr>
+<tr><td>Rest reading</td><td>a sensor's value while nothing happens, subtracted later</td></tr>
+<tr><td>Take</td><td>one recording, with its notes</td></tr>
+<tr><td>Trajectory</td><td>joint angles over time</td></tr>
+</table></div>
+<p>To learn more: the official beginner tutorials of <a href="https://docs.ros.org/en/jazzy/Tutorials.html">ROS 2 Jazzy</a> and <a href="https://moveit.picknik.ai/main/doc/tutorials/tutorials.html">MoveIt</a>.</p>
+
+<h2 id="sources">Sources</h2>
+<p>ROS 2 documentation: <a href="https://docs.ros.org/en/jazzy/Concepts/Basic.html">basic concepts</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Domain-ID.html">domains</a>, <a href="https://docs.ros.org/en/jazzy/Tutorials/Advanced/Improved-Dynamic-Discovery.html">discovery range</a>. MoveIt documentation, which describes the newest version and not exactly ours: <a href="https://moveit.picknik.ai/main/doc/concepts/move_group.html">move_group</a>, <a href="https://moveit.picknik.ai/main/doc/concepts/planning_scene_monitor.html">planning scene</a>, <a href="https://moveit.picknik.ai/main/doc/concepts/motion_planning.html">planning</a>.</p>
+<p>Touch sensing: <a href="https://doi.org/10.3390/s17122762">Yuan and others, GelSight, 2017</a>; <a href="https://arxiv.org/abs/2005.14679">Lambeta and others, DIGIT, 2020</a>; <a href="https://arxiv.org/abs/2405.18582">Van den Stockt and others, a magnetic fingertip and its calibration, 2024</a>; <a href="https://arxiv.org/abs/2508.11261">Luo and others, a review of tactile robotics, 2025</a>; <a href="https://xelarobotics.com/wp-content/uploads/2025/12/uSPa46_Specsheet_Jul_2025.pdf">XELA's data sheet, 2025</a>.</p>
+<p>Our own devices: the pages in <a href="../README.md">robot-lab</a>.</p>
+</main>
+</body>
+</html>
