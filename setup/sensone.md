@@ -24,7 +24,8 @@ use the network port directly; the plain `bota-hardware` command lacks it.
 
 ## Limits
 
-- **Nothing is zeroed.** Subtract a rest reading from the same take. The rest reading includes the gripper's weight.
+- **Nothing is zeroed.** Subtract a rest reading from the same take. The rest reading includes the gripper's weight
+  and the sensor's own offset, so tens of newtons at rest are normal: about 6, 39 and 17 N on x, y and z (30 December 2026).
 - Force and torque are those applied to the tool side. Axes: x is the flange's +y, y is the flange's -x, z points along the tool away from the robot.
 - Noise at rest 0.06 N and 0.001 to 0.002 N·m per axis at 1 kHz.
 - The sensor sends no clock; readings are stamped with the workstation's time on arrival.
