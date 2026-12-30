@@ -3,9 +3,10 @@
 The text beside the videos: every command, what you should see, and the check to pass before the next video. What each part of the lab
 is stands on the [background page](background.html).
 
-Not tried on a second computer yet. The install steps come from the packages' own setup pages, and the commands of part 4 were run on
-30 December 2026 on the lab's workstation. If a step fails on yours, open an issue in that package's repository with the command and
-its exact output.
+On 30 December 2026 we downloaded and built the packages of part 2 from GitHub, in an empty home folder on the lab's workstation. Their
+tests passed, with the mock arm's motions, and the commands of part 4 were run on the same computer. Not tried yet: a second computer, the
+install of ROS 2 and the Ubuntu packages, and the camera's build. If a step fails on yours, open an issue in that package's repository with
+the command and its exact output.
 
 ## 1. The whole system on one map
 
@@ -31,7 +32,7 @@ nvidia-smi          # lists your card; only the ZED camera needs it
 
 **Install ROS 2 Jazzy and the build tools**: [steps 1 and 2 of the KUKA packages' setup page](https://github.com/rotematari/lbr_med_stack/blob/HEAD/docs/01_fresh_machine_setup.md). They bring `git` and `vcs`.
 
-**Fetch the packages.** Video 3 explains them.
+**Fetch the packages.** Video 3 explains them. The download took about 10 minutes in the lab.
 
 ```bash
 mkdir -p ~/lab && cd ~/lab
