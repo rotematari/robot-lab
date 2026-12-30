@@ -55,6 +55,21 @@ The programs stay in their own packages.
 - The camera calibration is a task a student does when the lab's owner gives it to them.
 - These stay with the lab's owner: the first grab of a cable on the real robot, and writing settings to the SensONE.
 
+## When you finish
+
+Nothing stays connected or powered after the work (the lab's owner, 30 December 2026).
+
+1. Stop the programs first, in [the KUKA page's order](setup/kuka.md#stop), and the sensors' programs.
+2. Then the operator disconnects every device, each from its USB port or from its power:
+
+| Device | Disconnect |
+|---|---|
+| KUKA Med 7 | its power |
+| Gripper, XELA fingertips, ZED 2i | their USB cables |
+| SensONE | its 12 V supply |
+
+Next time, connect them again before you start: a device without power or cable looks like a fault in the software.
+
 ## Keep the pages true
 
 - A page holds what is needed at the robot and links to the rest. When a page and the robot disagree, correct the page the same day.

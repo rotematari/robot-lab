@@ -11,7 +11,7 @@ When powered, `cat /sys/class/net/<port's name>/speed` prints 100; -1 means no p
 
 ## Start
 
-One program can read it at a time. During a recording the recorder does. Alone:
+Switch on its 12 V supply first: it is disconnected [after every use](../README.md#when-you-finish). One program can read it at a time. During a recording the recorder does. Alone:
 
 ```bash
 source lab.env

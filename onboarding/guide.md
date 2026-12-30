@@ -161,7 +161,7 @@ Do not use RViz's **Execute** button, here or on the real arm: it skips our chec
 - **Stand outside the arm's reach**: with the gripper, about 1.15 m around the base. If anyone steps inside while it can move, press the button.
 - **One `yes` is one motion, and you type it yourself**, never an assistant. The program shows the plan first. Read it, then look at the real space, because the program knows the table, two walls and
   the gripper, and nothing about the cable or the camera stand.
-- **One person holds the robot.** Two computers can command the same arm, and no program prevents it. Ask before you start, and stop everything when you finish.
+- **One person holds the robot.** Two computers can command the same arm, and no program prevents it. Ask before you start. When you finish, stop everything and [disconnect the arm and the sensors](../README.md#when-you-finish).
 
 The full rule, with who must be in the room, is on the page [Move the arm](../tasks/move-the-arm.md). Read it before your first real motion.
 

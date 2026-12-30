@@ -101,6 +101,7 @@ other one, or start MoveIt with `gripper:=false`. Activating, opening and closin
 
 The reverse of the start: Ctrl+C in the MoveIt tab; the operator stops LBRServer on the pendant; then Ctrl+C in the driver tab (`-t` stops
 the driver on `robot-rt`). After a robot reboot, begin again at step 1.
+Then disconnect [the arm and every sensor](../README.md#when-you-finish).
 
 ## Limits
 
